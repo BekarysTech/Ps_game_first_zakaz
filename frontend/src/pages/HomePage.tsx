@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
-import { About } from './components/About'
-import { Contact } from './components/Contact'
-import { Gallery } from './components/Gallery'
-import { Hero } from './components/Hero'
-import { LoadingScreen } from './components/LoadingScreen'
-import { Navbar } from './components/Navbar'
-import { NeonDecor } from './components/NeonDecor'
-import { ParticleField } from './components/ParticleField'
-import { VideoBackground } from './components/VideoBackground'
-import { Pricing } from './components/Pricing'
-import { Services } from './components/Services'
-import { useI18n } from './i18n/useI18n'
-import { useMouseParallax } from './hooks/useMouseParallax'
+import { Link } from 'react-router-dom'
+import { About } from '../components/About'
+import { Contact } from '../components/Contact'
+import { Gallery } from '../components/Gallery'
+import { Hero } from '../components/Hero'
+import { LoadingScreen } from '../components/LoadingScreen'
+import { Navbar } from '../components/Navbar'
+import { NeonDecor } from '../components/NeonDecor'
+import { ParticleField } from '../components/ParticleField'
+import { VideoBackground } from '../components/VideoBackground'
+import { Pricing } from '../components/Pricing'
+import { Services } from '../components/Services'
+import { useI18n } from '../i18n/useI18n'
+import { useMouseParallax } from '../hooks/useMouseParallax'
 
-export default function App() {
+export function HomePage() {
   const parallax = useMouseParallax()
   const { t } = useI18n()
   const [showLoader, setShowLoader] = useState(true)
@@ -54,6 +55,12 @@ export default function App() {
               © {new Date().getFullYear()} {t('footer.line1')}
             </p>
             <p className="text-white/30">{t('footer.line2')}</p>
+            <Link
+              to="/admin/login"
+              className="text-white/25 transition hover:text-white/50"
+            >
+              Admin
+            </Link>
           </div>
         </footer>
       </div>
