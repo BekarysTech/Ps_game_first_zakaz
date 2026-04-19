@@ -42,6 +42,13 @@ export default defineConfig(({ mode }) => {
       strictPort: false,
       // Unknown Host (e.g. *.ngrok-free.dev) → 403 / broken JS → white screen
       allowedHosts: true,
+      // Same-origin /api → Django (avoid CORS during local dev when VITE_API_URL defaults to /api)
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:8000',
+          changeOrigin: true,
+        },
+      },
       // When tunneling (ngrok HTTPS → local Vite), set VITE_DEV_PUBLIC_URL in .env
       ...(origin ? { origin } : {}),
       ...(hmr ? { hmr } : {}),
@@ -49,6 +56,12 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: true,
       port: 4173,
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:8000',
+          changeOrigin: true,
+        },
+      },
     },
   }
 })

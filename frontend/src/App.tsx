@@ -6,13 +6,17 @@ import { OrdersPage } from './admin/pages/OrdersPage'
 import { SettingsPage } from './admin/pages/SettingsPage'
 import { UsersPage } from './admin/pages/UsersPage'
 import { RequireAdmin } from './admin/RequireAdmin'
+import { ApiLoginPage } from './pages/ApiLoginPage'
 import { HomePage } from './pages/HomePage'
+import { PollsPage } from './pages/PollsPage'
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/polls" element={<PollsPage />} />
+        <Route path="/login" element={<ApiLoginPage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>

@@ -14,6 +14,8 @@ export const messages: Record<
       reserve: string
       menuOpen: string
       menuClose: string
+      polls: string
+      accountLogin: string
     }
     hero: {
       eyebrow: string
@@ -124,6 +126,22 @@ export const messages: Record<
     loader: {
       status: string
     }
+    pollsPage: {
+      title: string
+      loading: string
+      error: string
+      empty: string
+      vote: string
+      thanks: string
+      needLogin: string
+      loginTitle: string
+      username: string
+      password: string
+      submit: string
+      logout: string
+      backHome: string
+      votes: string
+    }
   }
 > = {
   kk: {
@@ -137,6 +155,8 @@ export const messages: Record<
       reserve: 'Броньдау',
       menuOpen: 'Мәзірді ашу',
       menuClose: 'Мәзірді жабу',
+      polls: 'Сауалнамалар',
+      accountLogin: 'Кіру',
     },
     hero: {
       eyebrow: 'PlayStation · Premium lounge',
@@ -249,6 +269,22 @@ export const messages: Record<
     loader: {
       status: 'Жүктелуде…',
     },
+    pollsPage: {
+      title: 'Сауалнамалар (API)',
+      loading: 'Жүктелуде…',
+      error: 'Қате',
+      empty: 'Әлі сауалнама жоқ немесе көрінбейді.',
+      vote: 'Дауыс беру',
+      thanks: 'Дауыс есептелді',
+      needLogin: 'Дауыс беру үшін Django аккаунтымен кіріңіз.',
+      loginTitle: 'Серверге кіру (JWT)',
+      username: 'Логин',
+      password: 'Құпия сөз',
+      submit: 'Кіру',
+      logout: 'Шығу',
+      backHome: 'Басты бетке',
+      votes: 'дауыс',
+    },
   },
   ru: {
     nav: {
@@ -261,6 +297,8 @@ export const messages: Record<
       reserve: 'Забронировать',
       menuOpen: 'Открыть меню',
       menuClose: 'Закрыть меню',
+      polls: 'Опросы',
+      accountLogin: 'Вход',
     },
     hero: {
       eyebrow: 'PlayStation · Premium lounge',
@@ -372,6 +410,22 @@ export const messages: Record<
     },
     loader: {
       status: 'Загрузка…',
+    },
+    pollsPage: {
+      title: 'Опросы (API)',
+      loading: 'Загрузка…',
+      error: 'Ошибка',
+      empty: 'Пока нет опросов или нет доступа.',
+      vote: 'Голосовать',
+      thanks: 'Голос учтён',
+      needLogin: 'Войдите с аккаунтом Django, чтобы голосовать.',
+      loginTitle: 'Вход на сервер (JWT)',
+      username: 'Логин',
+      password: 'Пароль',
+      submit: 'Войти',
+      logout: 'Выйти',
+      backHome: 'На главную',
+      votes: 'голосов',
     },
   },
 }

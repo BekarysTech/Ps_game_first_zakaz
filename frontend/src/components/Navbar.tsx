@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useI18n } from '../i18n/useI18n'
 import { LOCALE_LABEL } from '../i18n/types'
 
@@ -32,13 +33,13 @@ export function Navbar() {
           href="#top"
           className="group flex min-w-0 items-center gap-2 text-sm font-semibold tracking-tight text-white"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#39ff14]/30 bg-[#39ff14]/10 text-[#39ff14] shadow-[0_0_20px_rgba(57,255,20,0.2)] transition group-hover:border-[#39ff14]/60 group-hover:shadow-[0_0_28px_rgba(57,255,20,0.35)]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-neon/30 bg-neon/10-text-neonow-[0_0_20px_rgba(57,255,20,0.2)] transition group-hover:border-neon/60p-hover:shadow-[0_0_28px_rgba(57,255,20,0.35)]">
             PS
           </span>
           <span className="hidden truncate sm:inline">{t('nav.brand')}</span>
         </a>
 
-        <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-black/30 p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-white/8lack/30 p-1">
           {(['kk', 'ru'] as const).map((l) => (
             <button
               key={l}
@@ -46,7 +47,7 @@ export function Navbar() {
               onClick={() => setLocale(l)}
               className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition md:px-3 ${
                 locale === l
-                  ? 'bg-[#39ff14]/20 text-[#39ff14] shadow-[0_0_16px_rgba(57,255,20,0.2)]'
+                  ? 'bg-neon/20-text-neonow-[0_0_16px_rgba(57,255,20,0.2)]'
                   : 'text-white/50 hover:text-white/85'
               }`}
               aria-pressed={locale === l}
@@ -79,12 +80,28 @@ export function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-sm text-white/65 transition hover:bg-white/[0.04] hover:text-white"
+                className="rounded-lg px-3 py-2 text-sm text-white/65 transition hover:bg-white/4 hover:text-white"
               >
                 {labelFor(l.key)}
               </a>
             </li>
           ))}
+          <li>
+            <Link
+              to="/polls"
+              className="rounded-lg px-3 py-2 text-sm text-white/65 transition hover:bg-white/4 hover:text-neon/90"
+            >
+              {t('nav.polls')}
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/login"
+              className="rounded-lg px-3 py-2 text-sm text-white/65 transition hover:bg-white/4r:text-white"
+            >
+              {t('nav.accountLogin')}
+            </Link>
+          </li>
         </ul>
 
         <a href="#contact" className="btn-neon hidden text-sm sm:inline-flex">
@@ -100,13 +117,31 @@ export function Navbar() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="block rounded-xl px-4 py-3 text-sm text-white/80 transition hover:bg-white/[0.04] hover:text-white"
+                    className="block rounded-xl px-4 py-3 text-sm text-white/80 transition hover:bg-white/4r:text-white"
                     onClick={() => setOpen(false)}
                   >
                     {labelFor(l.key)}
                   </a>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/polls"
+                  className="block rounded-xl px-4 py-3 text-sm text-white/80 transition hover:bg-white/4 hover:text-neon"
+                  onClick={() => setOpen(false)}
+                >
+                  {t('nav.polls')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/login"
+                  className="block rounded-xl px-4 py-3 text-sm text-white/80 transition hover:bg-white/4 hover:text-white"
+                  onClick={() => setOpen(false)}
+                >
+                  {t('nav.accountLogin')}
+                </Link>
+              </li>
               <li className="p-2">
                 <a
                   href="#contact"

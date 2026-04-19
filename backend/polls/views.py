@@ -1,7 +1,7 @@
-from django.db.models import Count, Q
-from rest_framework import permissions, serializers, status, viewsets
-from rest_framework.decorators import action
-from rest_framework.response import Response
+from django.db.models import Count, Q  # pyright: ignore[reportMissingImports]
+from rest_framework import permissions, serializers, status, viewsets  # pyright: ignore[reportMissingImports]
+from rest_framework.decorators import action  # pyright: ignore[reportMissingImports]
+from rest_framework.response import Response  # pyright: ignore[reportMissingImports]
 
 from .models import Poll
 from .serializers import (

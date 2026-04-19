@@ -1,6 +1,6 @@
-from django.db import transaction
-from django.db.models import F
-from rest_framework import serializers
+from django.db import transaction  # pyright: ignore[reportMissingImports]
+from django.db.models import F  # pyright: ignore[reportMissingImports]
+from rest_framework import serializers  # pyright: ignore[reportMissingImports]
 
 from groups.models import Group
 
@@ -77,6 +77,9 @@ class PollCreateSerializer(serializers.ModelSerializer):
         if group_ids:
             poll.visible_groups.set(group_ids)
         return poll
+
+    def to_representation(self, instance):
+        return PollDetailSerializer(instance, context=self.context).data
 
 
 class VoteCreateSerializer(serializers.Serializer):

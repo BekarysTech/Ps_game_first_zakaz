@@ -28,4 +28,4 @@ Copy `.env.example` to `.env` (optional):
 - React 19, React Router, Tailwind CSS 4
 - Vite 8
 
-The API lives in `../backend/`; point your future API client to `VITE_API_URL` when you wire the UI to Django.
+The API client defaults to **`/api`** (same origin). In dev and `npm run preview`, Vite proxies `/api` → `http://127.0.0.1:8000` (see `vite.config.ts`). Keep Django on port 8000, or set **`VITE_API_URL`** to the full API base (e.g. `http://127.0.0.1:8000/api`) and allow that origin in backend CORS.

@@ -15,6 +15,7 @@ export type TI18nPath =
   | `contact.${keyof Msg['contact']}`
   | `footer.${keyof Msg['footer']}`
   | `loader.${keyof Msg['loader']}`
+  | `pollsPage.${keyof Msg['pollsPage']}`
 
 export type I18nContextValue = {
   locale: Locale
